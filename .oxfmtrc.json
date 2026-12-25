@@ -1,0 +1,19 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "ignorePatterns": [
+    ".next/**",
+    "public/**",
+    "*.md",
+    "pnpm-lock.yaml",
+    "next-env.d.ts",
+    "drizzle/**",
+    "data/**",
+    "data-demo/**"
+  ],
+  "printWidth": 80,
+  "singleQuote": true,
+  "trailingComma": "all",
+  "sortTailwindcss": {
+    "stylesheet": "./src/app/globals.css"
+  }
+}

@@ -1,0 +1,49 @@
+version: 2
+
+# Weekly, Monday morning. The cooldown matches pnpm's minimumReleaseAge:
+# versions younger than a few days are skipped, which keeps most
+# supply-chain attacks out before they are caught.
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: '06:00'
+      timezone: Europe/Sofia
+    cooldown:
+      default-days: 3
+    open-pull-requests-limit: 5
+    groups:
+      next:
+        patterns: ['next', 'react', 'react-dom', '@types/react*']
+      oxc:
+        patterns: ['oxlint', 'oxfmt']
+      drizzle:
+        patterns: ['drizzle-orm', 'drizzle-kit', 'better-sqlite3']
+      dev-tools:
+        dependency-type: development
+        update-types: ['minor', 'patch']
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: '06:00'
+      timezone: Europe/Sofia
+    cooldown:
+      default-days: 3
+    groups:
+      actions:
+        patterns: ['*']
+
+  - package-ecosystem: docker
+    directory: /infra
+    schedule:
+      interval: weekly
+      day: monday
+      time: '06:00'
+      timezone: Europe/Sofia
+    cooldown:
+      default-days: 3

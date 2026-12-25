@@ -1,0 +1,18 @@
+# From this folder: docker compose pull && docker compose up -d
+services:
+  cubby:
+    image: ghcr.io/byurhannurula/cubby:latest
+    # To build on the server instead of pulling, replace `image` with:
+    # build:
+    #   context: ..
+    #   dockerfile: infra/Dockerfile
+    restart: unless-stopped
+    mem_limit: 512m
+    ports:
+      - '4600:4600'
+    volumes:
+      # Database, photos, and daily database copies in ./data/backups (14 kept).
+      # The app runs as uid 1000: `sudo chown 1000:1000 data` once.
+      - ./data:/data
+    environment:
+      TZ: Europe/Sofia

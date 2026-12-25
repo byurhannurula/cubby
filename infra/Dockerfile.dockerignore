@@ -1,0 +1,12 @@
+.git
+.github
+.next
+.vscode
+node_modules
+data
+data-demo
+infra/data
+mockups
+docs
+*.tsbuildinfo
+.env*
