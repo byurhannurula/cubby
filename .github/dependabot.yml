@@ -1,7 +1,7 @@
 version: 2
 
-# Weekly, Monday morning. The cooldown matches pnpm's minimumReleaseAge:
-# versions younger than a few days are skipped, which keeps most
+# Weekly, Monday morning. The cooldown is longer than pnpm's minimumReleaseAge:
+# versions younger than a week are skipped, which keeps most
 # supply-chain attacks out before they are caught.
 updates:
   - package-ecosystem: npm
@@ -12,7 +12,7 @@ updates:
       time: '06:00'
       timezone: Europe/Sofia
     cooldown:
-      default-days: 3
+      default-days: 7
     open-pull-requests-limit: 5
     groups:
       next:
@@ -33,7 +33,7 @@ updates:
       time: '06:00'
       timezone: Europe/Sofia
     cooldown:
-      default-days: 3
+      default-days: 7
     groups:
       actions:
         patterns: ['*']
@@ -46,4 +46,8 @@ updates:
       time: '06:00'
       timezone: Europe/Sofia
     cooldown:
-      default-days: 3
+      default-days: 7
+    ignore:
+      # Stay on the LTS version in .node-version; change both by hand.
+      - dependency-name: node
+        update-types: ['version-update:semver-major']
