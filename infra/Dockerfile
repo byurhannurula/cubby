@@ -29,16 +29,19 @@ ENV NEXT_TELEMETRY_DISABLED=1
 RUN pnpm build
 
 FROM node:26-bookworm-slim AS run
-# Memory: a small heap is enough for one home, and glibc keeps freed photo
-# buffers when it has many arenas.
+# Memory: a small heap is enough for one home. By default glibc keeps freed
+# photo and ZIP buffers for ever: a restore left 135 MB in use. With these
+# limits it returns them, and the same steps end at about 80 MB.
 WORKDIR /app
 ENV NODE_ENV=production \
   NEXT_TELEMETRY_DISABLED=1 \
   PORT=4600 \
   HOSTNAME=0.0.0.0 \
   DATA_DIR=/data \
-  NODE_OPTIONS="--max-old-space-size=192 --max-semi-space-size=8" \
-  MALLOC_ARENA_MAX=2
+  NODE_OPTIONS="--max-old-space-size=192 --max-semi-space-size=2" \
+  MALLOC_ARENA_MAX=2 \
+  MALLOC_MMAP_THRESHOLD_=65536 \
+  MALLOC_TRIM_THRESHOLD_=65536
 # The server needs only node: no package manager for an attacker to use.
 RUN mkdir -p /data && chown node:node /data \
   && rm -rf /usr/local/lib/node_modules /usr/local/bin/npm /usr/local/bin/npx
