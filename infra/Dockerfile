@@ -30,8 +30,8 @@ RUN pnpm build
 
 FROM node:26-bookworm-slim AS run
 # Memory: a small heap is enough for one home. By default glibc keeps freed
-# photo and ZIP buffers for ever: a restore left 135 MB in use. With these
-# limits it returns them, and the same steps end at about 80 MB.
+# photo and ZIP buffers: one minute after a restore 117 MB was still in use.
+# With these limits it returns them, and the same steps end at 75 MB.
 WORKDIR /app
 ENV NODE_ENV=production \
   NEXT_TELEMETRY_DISABLED=1 \
