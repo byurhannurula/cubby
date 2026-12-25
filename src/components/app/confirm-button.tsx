@@ -1,5 +1,7 @@
 'use client';
 
+import { useState } from 'react';
+
 import {
   AlertDialog,
   AlertDialogAction,
@@ -27,8 +29,9 @@ export function ConfirmButton({
   /** A failure is shown as a message, so callers need no catch. */
   onConfirm: () => Promise<unknown>;
 }) {
+  const [open, setOpen] = useState(false);
   return (
-    <AlertDialog>
+    <AlertDialog open={open} onOpenChange={setOpen}>
       <AlertDialogTrigger render={trigger} />
       <AlertDialogContent>
         <AlertDialogHeader>
@@ -39,7 +42,11 @@ export function ConfirmButton({
           <AlertDialogCancel>Cancel</AlertDialogCancel>
           <AlertDialogAction
             variant="destructive"
-            onClick={() => void attempt(onConfirm)}
+            // Only Cancel closes the dialog by itself.
+            onClick={() => {
+              setOpen(false);
+              void attempt(onConfirm);
+            }}
           >
             {action}
           </AlertDialogAction>
