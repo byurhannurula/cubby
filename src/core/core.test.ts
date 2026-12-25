@@ -127,6 +127,10 @@ describe('kit contents', () => {
     };
     expect(total('resistor-30')).toEqual([30, 600]);
     expect(total('diode-100')).toEqual([8, 100]);
+    expect(total('capacitor-ceramic-30')).toEqual([30, 300]);
+    expect(total('capacitor-electrolytic-470')).toEqual([12, 120]);
+    expect(total('capacitor-smd-30')).toEqual([30, 1200]);
+    expect(total('transistor-18')).toEqual([18, 180]);
   });
 });
 

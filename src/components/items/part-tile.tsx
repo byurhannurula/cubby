@@ -1,7 +1,7 @@
 import { PartArt } from '@/components/app/part-art';
-import { type CategoryId, partKind } from '@/core/categories';
+import { type CategoryId, isSmd, partKind } from '@/core/categories';
 import { type FullItem, isPartLow, type Part } from '@/core/types';
-import type { Bands } from '@/core/values';
+import { type Bands, SMD } from '@/core/values';
 import { cn } from '@/lib/utils';
 
 /** One value of an item, drawn by its own kind in a mixed kit. */
@@ -10,14 +10,14 @@ export const ValueArt = ({
   label,
   className,
 }: {
-  of: { kind: CategoryId; bands?: Bands };
+  of: { kind: CategoryId; name?: string; bands?: Bands };
   label: string;
   className?: string;
 }) => (
   <PartArt
     category={partKind(of.kind, label)}
     label={label}
-    bands={of.bands}
+    bands={isSmd(of) ? SMD : of.bands}
     className={className}
   />
 );

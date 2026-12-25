@@ -51,10 +51,10 @@ function Marking({
   );
 }
 
-function SmdChip() {
+function SmdChip({ body = '#2a2e30' }: { body?: string }) {
   return (
     <>
-      <rect x="22" y="14" width="52" height="28" rx="2" fill="#2a2e30" />
+      <rect x="22" y="14" width="52" height="28" rx="2" fill={body} />
       <path d="M22 14h10v28H22zM64 14h10v28H64z" fill="#cfd6d9" />
       <path d="M36 19h24" stroke="#fff" strokeWidth="2" opacity=".18" />
     </>
@@ -474,7 +474,11 @@ export function PartArt({
           <Resistor label={label} bands={bands} />
         )
       ) : category === 'capacitor' ? (
-        <Capacitor label={label} />
+        bands === SMD ? (
+          <SmdChip body="#b98a5a" />
+        ) : (
+          <Capacitor label={label} />
+        )
       ) : category === 'led' ? (
         <Led label={label} />
       ) : category === 'diode' ? (

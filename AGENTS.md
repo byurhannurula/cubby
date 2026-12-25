@@ -33,6 +33,7 @@ Home inventory for electronics kits and homelab hardware. One user, home network
 - To turn screenshots or order texts into an import: write a CSV with the template columns, put the photos next to it, name them in `Photos`, and ZIP the folder. Leave unknown prices and dates empty; never guess them.
 - `priceCents` can be null and `boughtOn` can be empty: both mean "not known".
 - Categories: 18 are built in (`src/core/categories.ts`); the person adds their own in the app. An own category has id `own-<id>` and borrows a built-in `kind`, which decides the drawing, the value parsing and the suggested details. Use `item.kind` for behaviour and `item.category` for filters.
+- Notes save by themselves in the open item (`item-notes.tsx`, `useAutosave`). The edit form has no notes field, so it cannot overwrite them.
 - Facts such as length or IP address go in `item.details` (name and value). Do not add a column for each new product type.
 - A change to the tables also needs a change to `Snapshot` in `src/server/archive.ts`, or old backups stop loading.
 

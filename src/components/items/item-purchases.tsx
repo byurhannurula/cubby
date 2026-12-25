@@ -5,10 +5,11 @@ import { useState } from 'react';
 
 import { ConfirmButton } from '@/components/app/confirm-button';
 import { FormError } from '@/components/app/field';
+import { Fold } from '@/components/app/fold';
 import { FormDialog } from '@/components/app/form-dialog';
 import { Button } from '@/components/ui/button';
 import { formatEach, formatMoney, formatPrice, inEur } from '@/core/money';
-import type { FullItem, Purchase } from '@/core/types';
+import { type FullItem, lastPaidEur, type Purchase } from '@/core/types';
 import { useSubmit } from '@/hooks/use-submit';
 import { formatDay } from '@/lib/dates';
 import { deletePurchase, savePurchase } from '@/server/actions';
@@ -18,14 +19,16 @@ import { PurchaseFields } from './form-parts';
 export function Purchases({ item, today }: { item: FullItem; today: string }) {
   const [editing, setEditing] = useState<Purchase | 'new' | null>(null);
   const current = editing === 'new' ? undefined : (editing ?? undefined);
+  const paid = lastPaidEur(item);
   return (
-    <section>
-      <div className="mb-2.5 flex items-center justify-between">
-        <h3 className="text-base title-type">Purchases</h3>
-        <Button variant="outline" onClick={() => setEditing('new')}>
-          <PlusIcon aria-hidden /> Add purchase
-        </Button>
-      </div>
+    <Fold
+      title="Purchases"
+      summary={
+        paid === null
+          ? String(item.purchases.length)
+          : `${item.purchases.length}, last ${formatMoney(paid, 'EUR')}`
+      }
+    >
       {item.purchases.length === 0 ? (
         <p className="text-muted-foreground">
           No price saved. Add a purchase to keep what you paid.
@@ -80,6 +83,13 @@ export function Purchases({ item, today }: { item: FullItem; today: string }) {
           ))}
         </ul>
       )}
+      <Button
+        variant="outline"
+        className="mt-3"
+        onClick={() => setEditing('new')}
+      >
+        <PlusIcon aria-hidden /> Add purchase
+      </Button>
       <FormDialog
         title={current ? 'Edit purchase' : 'Add purchase'}
         open={editing !== null}
@@ -92,7 +102,7 @@ export function Purchases({ item, today }: { item: FullItem; today: string }) {
           onDone={() => setEditing(null)}
         />
       </FormDialog>
-    </section>
+    </Fold>
   );
 }
 

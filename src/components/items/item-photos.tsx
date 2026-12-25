@@ -5,6 +5,7 @@ import { useTransition } from 'react';
 import { toast } from 'sonner';
 
 import { ConfirmButton } from '@/components/app/confirm-button';
+import { Fold } from '@/components/app/fold';
 import { Button } from '@/components/ui/button';
 import type { FullItem } from '@/core/types';
 import { photosFailed, uploadPhotos } from '@/lib/upload-photos';
@@ -12,13 +13,9 @@ import { deletePhoto } from '@/server/actions';
 
 export function Photos({ item }: { item: FullItem }) {
   return (
-    <section>
-      <div className="mb-2.5 flex items-center justify-between">
-        <h3 className="text-base title-type">Photos</h3>
-        <PhotoButton itemId={item.id} />
-      </div>
+    <Fold title="Photos" summary={String(item.images.length)}>
       {item.images.length > 0 && (
-        <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+        <ul className="mb-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
           {item.images.map((file) => (
             <li
               key={file}
@@ -40,7 +37,8 @@ export function Photos({ item }: { item: FullItem }) {
           ))}
         </ul>
       )}
-    </section>
+      <PhotoButton itemId={item.id} />
+    </Fold>
   );
 }
 

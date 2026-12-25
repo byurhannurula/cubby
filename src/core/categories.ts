@@ -75,8 +75,19 @@ export const groupsOf = (all: Category[]) => [
 export const partKind = (kind: CategoryId, label: string): CategoryId =>
   kind === 'kit' ? guessCategory(label) : kind;
 
+/** Resistors say so themselves; for capacitors the name does. */
+export const isSmd = (item: {
+  kind: CategoryId;
+  name?: string;
+  bands?: Bands;
+}): boolean =>
+  item.bands === SMD ||
+  (item.kind === 'capacitor' &&
+    /\b(smd|0201|0402|0603|0805|1206)\b/i.test(item.name ?? ''));
+
 /** Whether the values can be told apart as drawings; if not, use a photo. */
 export function hasValueArt(item: {
+  name: string;
   kind: CategoryId;
   bands: Bands;
   parts: { label: string }[];
@@ -85,9 +96,9 @@ export function hasValueArt(item: {
     item.parts.every((p) => test(p.label));
   switch (item.kind) {
     case 'resistor':
-      return item.bands !== SMD && all((l) => parseResistance(l) !== null);
+      return !isSmd(item) && all((l) => parseResistance(l) !== null);
     case 'capacitor':
-      return all((l) => capacitanceOf(l) !== null);
+      return !isSmd(item) && all((l) => capacitanceOf(l) !== null);
     case 'led':
       return all((l) => ledColor(l) !== undefined);
     default:

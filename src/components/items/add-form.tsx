@@ -17,6 +17,7 @@ import { BandsField } from '@/components/app/bands-field';
 import { Field, FormError } from '@/components/app/field';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
 import { findCategory } from '@/core/categories';
 import { useSubmit } from '@/hooks/use-submit';
 import { photosFailed, uploadPhotos } from '@/lib/upload-photos';
@@ -300,6 +301,9 @@ export function AddForm({
               />
             </Field>
             <MoreFields />
+            <Field label="Notes">
+              <Textarea name="notes" rows={3} />
+            </Field>
           </div>
         </details>
 

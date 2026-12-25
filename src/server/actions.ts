@@ -66,10 +66,11 @@ const ItemFields = z.object({
     .pipe(Quantity.nullable()),
   place: text(LIMITS.place),
   slot: text(LIMITS.slot),
-  notes: text(LIMITS.notes),
   serial: text(LIMITS.serial),
   warrantyUntil: day,
 });
+
+const Notes = text(LIMITS.notes);
 
 const PurchaseFields = z.object({
   boughtOn: day,
@@ -110,7 +111,7 @@ export async function createItem(
   form: FormData,
 ): Promise<Result<{ id: number; warning?: string }>> {
   const raw = Object.fromEntries(form);
-  const fields = ItemFields.safeParse(raw);
+  const fields = ItemFields.extend({ notes: Notes }).safeParse(raw);
   if (!fields.success) return fail(firstIssue(fields.error));
   const details = detailsFrom(form);
   if (!details.success) return fail(firstIssue(details.error));
@@ -184,6 +185,16 @@ export async function updateItem(id: number, form: FormData): Promise<Result> {
     .run();
   refresh();
   return { ok: true };
+}
+
+/** Notes save by themselves in the open item, so the edit form has none. */
+export async function saveNotes(id: number, notes: string) {
+  getDb()
+    .update(t.item)
+    .set({ notes: Notes.parse(notes) })
+    .where(eq(t.item.id, Id.parse(id)))
+    .run();
+  refresh();
 }
 
 export async function deleteItems(ids: number[]) {

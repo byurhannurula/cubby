@@ -8,7 +8,7 @@ import { ConfirmButton } from '@/components/app/confirm-button';
 import { FormError } from '@/components/app/field';
 import { FormDialog } from '@/components/app/form-dialog';
 import { Button } from '@/components/ui/button';
-import { hasValueArt, partKind } from '@/core/categories';
+import { hasValueArt, isSmd, partKind } from '@/core/categories';
 import {
   entryCount,
   type FullItem,
@@ -50,6 +50,7 @@ function markings(item: FullItem, part: Part): string {
       : `${item.bands} bands cannot show this value`;
   }
   if (kind === 'capacitor') {
+    if (isSmd(item)) return 'SMD chip, no marking';
     const pf = capacitanceOf(part.label);
     return pf !== null && pf < 200_000 ? `Marked ${capacitorCode(pf)}` : '';
   }

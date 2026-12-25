@@ -176,9 +176,6 @@ export function MoreFields({ item }: { item?: FullItem }) {
           />
         </Field>
       </div>
-      <Field label="Notes">
-        <Textarea name="notes" defaultValue={item?.notes} rows={3} />
-      </Field>
     </>
   );
 }

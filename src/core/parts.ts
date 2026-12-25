@@ -77,9 +77,31 @@ export const PRESETS: Preset[] = [
   {
     id: 'capacitor-electrolytic',
     category: 'capacitor',
-    name: 'Electrolytic, 12 values',
+    name: 'Electrolytic, 0.22 to 330 µF',
     each: 10,
     text: '0.22uF 50V, 0.47uF 50V, 1uF 50V, 2.2uF 50V, 3.3uF 50V, 4.7uF 50V, 10uF 25V, 22uF 25V, 47uF 25V, 100uF 16V, 220uF 16V, 330uF 16V',
+  },
+  {
+    id: 'capacitor-ceramic-30',
+    category: 'capacitor',
+    name: 'Ceramic, 300 pcs, 30 values',
+    each: 10,
+    text: '2pF, 3pF, 5pF, 10pF, 15pF, 22pF, 30pF, 33pF, 47pF, 68pF, 75pF, 82pF, 100pF, 150pF, 220pF, 330pF, 470pF, 680pF, 1nF, 1.5nF, 2.2nF, 3.3nF, 4.7nF, 6.8nF, 10nF, 15nF, 33nF, 47nF, 68nF, 100nF',
+  },
+  {
+    // Sellers print other voltages for the same set, so none are given here.
+    id: 'capacitor-electrolytic-470',
+    category: 'capacitor',
+    name: 'Electrolytic, 0.22 to 470 µF',
+    each: 10,
+    text: '0.22uF, 0.47uF, 1uF, 2.2uF, 4.7uF, 10uF, 22uF, 33uF, 47uF, 100uF, 220uF, 470uF',
+  },
+  {
+    id: 'capacitor-smd-30',
+    category: 'capacitor',
+    name: 'SMD, 1200 pcs, 30 values',
+    each: 40,
+    text: '1pF, 1.2pF, 1.5pF, 2.2pF, 3.9pF, 4.7pF, 8.2pF, 10pF, 12pF, 15pF, 18pF, 22pF, 27pF, 30pF, 33pF, 47pF, 100pF, 150pF, 220pF, 390pF, 1nF, 4.7nF, 10nF, 22nF, 33nF, 100nF, 1uF, 2.2uF, 4.7uF, 10uF',
   },
   {
     id: 'led-5',
@@ -101,5 +123,12 @@ export const PRESETS: Preset[] = [
     name: 'TO-92, 10 types',
     each: 20,
     text: '2N2222, 2N3904, 2N3906, 2N5401, 2N5551, S8050, S8550, S9013, S9014, S9015',
+  },
+  {
+    id: 'transistor-18',
+    category: 'transistor',
+    name: 'TO-92, 180 pcs, 18 types',
+    each: 10,
+    text: '2N2222, 2N3904, 2N3906, 2N5401, 2N5551, S8050, S8550, S9012, S9013, S9014, S9015, S9018, A1015, C1815, A733, C945, A42, A92',
   },
 ];

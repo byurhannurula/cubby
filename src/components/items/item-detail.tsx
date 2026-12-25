@@ -19,6 +19,7 @@ import { changeItemQuantity, deleteItems } from '@/server/actions';
 
 import { EditForm } from './edit-form';
 import { AddPartsDialog, Tray } from './item-kit';
+import { Notes } from './item-notes';
 import { Photos } from './item-photos';
 import { Purchases } from './item-purchases';
 import { usePanel } from './panel-state';
@@ -62,9 +63,12 @@ export function ItemDetail({
         ) : (
           <Stock item={item} />
         )}
+        <Notes item={item} />
         <Facts item={item} today={today} />
-        <Purchases item={item} today={today} />
-        <Photos item={item} />
+        <div className="divide-y border-y">
+          <Purchases item={item} today={today} />
+          <Photos item={item} />
+        </div>
       </div>
       <Actions item={item} onEdit={() => setEditing(true)} />
     </>
@@ -123,7 +127,6 @@ function Facts({ item, today }: { item: FullItem; today: string }) {
     ],
     ['Warns at', item.lowAt === null ? '' : `${item.lowAt} left`],
     ['Shop title', title],
-    ['Notes', item.notes],
   ].filter(([, v]) => v);
   if (!facts.length) return null;
   return (
