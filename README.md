@@ -53,7 +53,7 @@ Everything is in the `data` folder: the SQLite database (`cubby.db`) and the pho
 
 ## Development
 
-Needs Node 24 and pnpm.
+Needs Node 26 and pnpm.
 
 ```bash
 pnpm install
