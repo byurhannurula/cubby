@@ -4,7 +4,7 @@
 # BuildKit reads infra/Dockerfile.dockerignore for this file.
 
 # Debian slim, not Alpine: better-sqlite3 ships prebuilt glibc binaries.
-FROM node:24-bookworm-slim AS base
+FROM node:26-bookworm-slim AS base
 ENV PNPM_HOME=/pnpm PATH=/pnpm:$PATH
 RUN corepack enable
 
@@ -26,7 +26,7 @@ COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
 RUN pnpm build
 
-FROM node:24-bookworm-slim AS run
+FROM node:26-bookworm-slim AS run
 # Memory: a small heap is enough for one home, and glibc keeps freed photo
 # buffers when it has many arenas.
 WORKDIR /app
