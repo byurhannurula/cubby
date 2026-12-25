@@ -39,13 +39,16 @@ ENV NODE_ENV=production \
   DATA_DIR=/data \
   NODE_OPTIONS="--max-old-space-size=192 --max-semi-space-size=8" \
   MALLOC_ARENA_MAX=2
-RUN mkdir -p /data && chown node:node /data
+# The server needs only node: no package manager for an attacker to use.
+RUN mkdir -p /data && chown node:node /data \
+  && rm -rf /usr/local/lib/node_modules /usr/local/bin/npm /usr/local/bin/npx
 
-COPY --from=build --chown=node:node /app/.next/standalone ./
-COPY --from=build --chown=node:node /app/.next/static ./.next/static
-COPY --from=build --chown=node:node /app/public ./public
+# Owned by root, so the app cannot change its own code.
+COPY --from=build /app/.next/standalone ./
+COPY --from=build /app/.next/static ./.next/static
+COPY --from=build /app/public ./public
 # Migrations run at start-up.
-COPY --from=build --chown=node:node /app/drizzle ./drizzle
+COPY --from=build /app/drizzle ./drizzle
 
 USER node
 VOLUME ["/data"]

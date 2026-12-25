@@ -7,8 +7,10 @@ services:
     #   context: ..
     #   dockerfile: infra/Dockerfile
     restart: unless-stopped
-    mem_limit: 512m
     ports:
+      # Every device on the home network can open it. Docker opens this port
+      # past ufw. Behind a reverse proxy on this machine, use
+      # '127.0.0.1:4600:4600'.
       - '4600:4600'
     volumes:
       # Database, photos, and daily database copies in ./data/backups (14 kept).
@@ -16,3 +18,25 @@ services:
       - ./data:/data
     environment:
       TZ: Europe/Sofia
+
+    # The app can write to /data and /tmp only, and has no root rights.
+    user: '1000:1000'
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777,noexec,nosuid,nodev
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+
+    # A fault or an attack cannot take the whole server down.
+    mem_limit: 512m
+    # The same as mem_limit: no swap.
+    memswap_limit: 512m
+    cpus: 2
+    pids_limit: 128
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+    # Forwards the stop signal and clears ended health checks.
+    init: true
