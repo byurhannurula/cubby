@@ -30,6 +30,7 @@ Home inventory for electronics kits and homelab hardware. One user, home network
 - Items, categories and settings come from `app-data.tsx` (`useItems`, `useCategories`, `useSettings`). Do not pass them as props.
 - Shared pieces: `useSubmit` for forms, `attempt` for other actions, `uploadPhotos`, `FormDialog`, `ConfirmButton`, `PartTile` and `ValueArt` for kit values, `Plate` for photos. Size limits are in `src/core/limits.ts`.
 - Import (`src/core/import.ts`, Settings page) adds rows and never replaces; restore replaces everything. The input is a CSV with photos, or a ZIP of both. Only a name is required. Unknown columns become details, unknown categories are created. `/api/export/template` gives the columns.
+- The HTTP API is `src/server/api.ts` with routes in `src/app/api/{items,parts}`; README has the fields. Use it to change data on the live server, never a restore: restore would drop changes made there. Read an item first, then `PATCH` only what must change.
 - To turn screenshots or order texts into an import: write a CSV with the template columns, put the photos next to it, name them in `Photos`, and ZIP the folder. Leave unknown prices and dates empty; never guess them.
 - `priceCents` can be null and `boughtOn` can be empty: both mean "not known".
 - Categories: 18 are built in (`src/core/categories.ts`); the person adds their own in the app. An own category has id `own-<id>` and borrows a built-in `kind`, which decides the drawing, the value parsing and the suggested details. Use `item.kind` for behaviour and `item.category` for filters.

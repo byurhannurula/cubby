@@ -1,4 +1,4 @@
-import { mkdirSync, readdirSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
 import path from 'node:path';
 
 import { dataDir, getDb } from './connection';
@@ -32,6 +32,15 @@ async function dailyBackup() {
   await backupTo(`${PREFIX}${new Date().toISOString().slice(0, 10)}.db`);
   prune(PREFIX, KEEP);
   prune('before-restore-', 5);
+}
+
+/** A script can change many items at once; one copy an hour, newest 10 kept. */
+export async function backupBeforeApi() {
+  const name = `before-api-${new Date().toISOString().slice(0, 13)}.db`;
+  if (existsSync(path.join(/* turbopackIgnore: true */ backupDir(), name)))
+    return;
+  await backupTo(name);
+  prune('before-api-', 10);
 }
 
 export function scheduleBackups() {

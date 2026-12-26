@@ -1,12 +1,13 @@
 import 'server-only';
 
-import { eq, max } from 'drizzle-orm';
+import { eq, max, sql } from 'drizzle-orm';
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 
 import { findCategory } from '@/core/categories';
 import { LIMITS, MAX_QUANTITY } from '@/core/limits';
 import { parsePartsText } from '@/core/parts';
+import { asChecked, isUnchecked } from '@/core/types';
 
 import { getDb } from './db/connection';
 import * as t from './db/schema';
@@ -31,6 +32,50 @@ export const Id = z.int().positive();
 export const Quantity = z.int().min(0).max(MAX_QUANTITY);
 export const text = (limit: number) => z.string().trim().max(limit).default('');
 export const day = z.union([z.literal(''), z.iso.date()]).default('');
+
+export const ItemName = z
+  .string()
+  .trim()
+  .min(1, 'Give the item a name.')
+  .max(LIMITS.name, 'The name is too long.');
+export const ItemCategory = z
+  .string()
+  .refine(
+    (id) => getCategories().some((c) => c.id === id),
+    'Choose a category.',
+  );
+
+/**
+ * The buttons send a step and only a typed number replaces the count, so a
+ * page that was open for hours cannot undo a change from the phone.
+ */
+export const QuantityChange = z.union([
+  z.strictObject({ by: z.int().min(-MAX_QUANTITY).max(MAX_QUANTITY) }),
+  z.strictObject({ to: Quantity }),
+]);
+export type QuantityChange = z.infer<typeof QuantityChange>;
+
+export function nextQuantity(change: QuantityChange) {
+  const c = QuantityChange.parse(change);
+  return 'to' in c
+    ? c.to
+    : sql<number>`max(0, min(${MAX_QUANTITY}, quantity + ${c.by}))`;
+}
+
+/** A person set or confirmed the count, so the import warning goes away. */
+export function markChecked(itemId: number) {
+  const db = getDb();
+  const row = db
+    .select({ details: t.item.details })
+    .from(t.item)
+    .where(eq(t.item.id, itemId))
+    .get();
+  if (!row || !isUnchecked(row)) return;
+  db.update(t.item)
+    .set({ details: asChecked(row.details) })
+    .where(eq(t.item.id, itemId))
+    .run();
+}
 
 /** Rows left half empty are dropped, not refused. */
 export const Details = z

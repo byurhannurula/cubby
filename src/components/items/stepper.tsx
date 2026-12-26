@@ -6,7 +6,7 @@ import { useOptimistic, useTransition } from 'react';
 import { MAX_QUANTITY } from '@/core/limits';
 import { attempt } from '@/lib/attempt';
 import { cn } from '@/lib/utils';
-import type { QuantityChange } from '@/server/actions';
+import type { QuantityChange } from '@/server/writes';
 
 const clamp = (n: number) => Math.max(0, Math.min(MAX_QUANTITY, n));
 

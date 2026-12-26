@@ -1,6 +1,6 @@
 'use server';
 
-import { eq, inArray, sql } from 'drizzle-orm';
+import { eq, inArray } from 'drizzle-orm';
 import { z } from 'zod';
 
 import {
@@ -9,11 +9,10 @@ import {
   guessCategory,
   ownId,
 } from '@/core/categories';
-import { LIMITS, MAX_QUANTITY } from '@/core/limits';
+import { LIMITS } from '@/core/limits';
 import { CURRENCIES, parseMoney } from '@/core/money';
 import type { Settings } from '@/core/settings';
 import { cleanProductUrl, shortTitle } from '@/core/shop';
-import { asChecked, isUnchecked } from '@/core/types';
 import { type Bands, toBands } from '@/core/values';
 
 import { getDb } from './db/connection';
@@ -30,8 +29,13 @@ import {
   firstIssue,
   Id,
   insertParts,
+  ItemCategory,
+  ItemName,
+  markChecked,
+  nextQuantity,
   placeIdFor,
   Quantity,
+  type QuantityChange,
   refresh,
   type Result,
   savePhotos,
@@ -48,17 +52,8 @@ const money = z
   .transform(parseMoney);
 
 const ItemFields = z.object({
-  name: z
-    .string()
-    .trim()
-    .min(1, 'Give the item a name.')
-    .max(LIMITS.name, 'The name is too long.'),
-  category: z
-    .string()
-    .refine(
-      (id) => getCategories().some((c) => c.id === id),
-      'Choose a category.',
-    ),
+  name: ItemName,
+  category: ItemCategory,
   lowAt: z
     .string()
     .default('')
@@ -210,42 +205,9 @@ export async function deleteItems(ids: number[]) {
   refresh();
 }
 
-/** A person set or confirmed the count, so the import warning goes away. */
-function markChecked(itemId: number) {
-  const db = getDb();
-  const row = db
-    .select({ details: t.item.details })
-    .from(t.item)
-    .where(eq(t.item.id, itemId))
-    .get();
-  if (!row || !isUnchecked(row)) return;
-  db.update(t.item)
-    .set({ details: asChecked(row.details) })
-    .where(eq(t.item.id, itemId))
-    .run();
-}
-
 export async function confirmCount(id: number) {
   markChecked(Id.parse(id));
   refresh();
-}
-
-/**
- * The buttons send a step and only a typed number replaces the count, so a
- * page that was open for hours cannot undo a change from the phone.
- */
-export type QuantityChange = { by: number } | { to: number };
-
-const Change = z.union([
-  z.object({ by: z.int().min(-MAX_QUANTITY).max(MAX_QUANTITY) }),
-  z.object({ to: Quantity }),
-]);
-
-function nextQuantity(change: QuantityChange) {
-  const c = Change.parse(change);
-  return 'to' in c
-    ? c.to
-    : sql<number>`max(0, min(${MAX_QUANTITY}, quantity + ${c.by}))`;
 }
 
 export async function changeItemQuantity(id: number, change: QuantityChange) {
