@@ -53,3 +53,11 @@ Home inventory for electronics kits and homelab hardware. One user, home network
 - Global settings live in the `settings` table (`src/core/settings.ts`). Places are hidden by default with `showPlaces`.
 - One thing, one item: different versions (5 V and 12 V relay, 0.2 and 0.4 mm hotend) are separate items, so the count can be changed on the card. Only packs sold as an assortment, such as a resistor kit, are kits with values.
 - Prices show in euro. Dollars convert with the monthly ECB average in `src/core/fx.ts`; add a year there when it is missing.
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
