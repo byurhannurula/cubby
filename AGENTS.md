@@ -17,6 +17,7 @@ Home inventory for electronics kits and homelab hardware. One user, home network
 - `pnpm dev`: real data in `./data`. `pnpm dev:demo`: sample items in `./data-demo`.
 - `pnpm check`: types, lint, format, unit tests. Run it before a commit.
 - `pnpm db:generate`: new migration after a change in `src/server/db/schema.ts`. Migrations run at server start.
+- `scripts/smoke.sh <image>`: start a built image with the compose limits and check that it answers. CI does this on every push.
 - `pnpm icons`: redraw the app icons.
 - `pnpm release:patch` (or `minor`, `major`): checks, version tag and push. The tag publishes `ghcr.io/byurhannurula/cubby` (`.github/workflows/release.yml`).
 

@@ -2,6 +2,11 @@
 
 # Cubby
 
+[![CI](https://github.com/byurhannurula/cubby/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/byurhannurula/cubby/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/byurhannurula/cubby)](https://github.com/byurhannurula/cubby/releases)
+[![Docker image](https://img.shields.io/badge/ghcr.io-cubby-2496ed?logo=docker&logoColor=white)](https://github.com/byurhannurula/cubby/pkgs/container/cubby)
+[![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE)
+
 A self-hosted inventory for electronics kits and homelab hardware. It answers three questions: do I have it, how many are left, and what did I pay.
 
 Built for one home. There is no login, so keep it on your own network.
@@ -18,7 +23,7 @@ Built for one home. There is no login, so keep it on your own network.
 
 ## Run it with Docker
 
-The image is `ghcr.io/byurhannurula/cubby`, for `linux/amd64`. It exists after the first release.
+The image is `ghcr.io/byurhannurula/cubby`, for `linux/amd64`.
 
 1. Copy [`infra/compose.yaml`](infra/compose.yaml) to a folder on the server.
 2. Make the data folder there. The app runs as user 1000, so that user must own it:
@@ -27,13 +32,7 @@ The image is `ghcr.io/byurhannurula/cubby`, for `linux/amd64`. It exists after t
    mkdir -p data && sudo chown 1000:1000 data
    ```
 
-3. While the repository is private, the image is too. Sign in once with a GitHub token that has `read:packages`:
-
-   ```bash
-   docker login ghcr.io -u <github-user>
-   ```
-
-4. Start it, and use the same command to update:
+3. Start it, and use the same command to update:
 
    ```bash
    docker compose pull && docker compose up -d
@@ -96,3 +95,7 @@ pnpm release:patch   # or release:minor, release:major
 ```
 
 It runs the checks, then makes and pushes a version tag. GitHub Actions builds the image for that tag and publishes it to GHCR.
+
+## License
+
+[AGPL-3.0](LICENSE). You can use, change and share Cubby, also for work. If you change it and let other people use it over a network, you must give them your source code under the same license.
