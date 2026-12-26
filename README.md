@@ -11,6 +11,8 @@ A self-hosted inventory for electronics kits and homelab hardware. It answers th
 
 Built for one home. There is no login, so keep it on your own network.
 
+![The item list with an open resistor kit: 30 values with their colour bands and counts](.github/screenshot.png)
+
 ## What it does
 
 - **Kits with values.** A resistor kit holds a count for each value. Resistors show their colour bands, and a search for `4k7` finds the value in every kit.
