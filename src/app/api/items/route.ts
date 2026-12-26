@@ -1,5 +1,5 @@
 import { searchItems } from '@/core/search';
-import { addItem, listItem, NewItem, readWrite, respond } from '@/server/api';
+import { listItem, respond } from '@/server/api';
 import { getItems } from '@/server/queries';
 
 export const GET = (request: Request) =>
@@ -21,6 +21,3 @@ export const GET = (request: Request) =>
       })),
     };
   });
-
-export const POST = (request: Request) =>
-  respond(async () => addItem(await readWrite(request, NewItem)));

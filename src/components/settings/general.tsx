@@ -147,6 +147,20 @@ export function GeneralSettings() {
           }}
         />
       </Row>
+      <Row
+        title="API"
+        hint="Lets scripts on your network read and change items."
+      >
+        <Segmented
+          label="API"
+          value={settings.api ? 'on' : 'off'}
+          onChange={(v) => save({ api: v === 'on' })}
+          options={[
+            { value: 'off', label: 'Off' },
+            { value: 'on', label: 'On' },
+          ]}
+        />
+      </Row>
     </div>
   );
 }

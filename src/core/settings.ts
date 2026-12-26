@@ -13,6 +13,8 @@ export type Settings = {
   cardSize: CardSize;
   /** Places, drawers and slots; off until there is a storage system. */
   showPlaces: boolean;
+  /** /api/items and /api/parts; there is no login, so off by default. */
+  api: boolean;
 };
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -22,4 +24,5 @@ export const DEFAULT_SETTINGS: Settings = {
   bands: 5,
   cardSize: 'medium',
   showPlaces: false,
+  api: false,
 };

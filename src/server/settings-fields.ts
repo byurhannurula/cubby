@@ -9,4 +9,5 @@ export const SettingsFields = z.object({
   bands: z.union([z.literal(0), z.literal(4), z.literal(5)]),
   cardSize: z.enum(['small', 'medium', 'large']),
   showPlaces: z.boolean(),
+  api: z.boolean(),
 });

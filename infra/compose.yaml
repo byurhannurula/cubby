@@ -18,9 +18,6 @@ services:
       - ./data:/data
     environment:
       TZ: Europe/Sofia
-      # Lets scripts change items through /api. Empty: the API can only read.
-      # Put CUBBY_API_TOKEN=... in a .env file next to this one.
-      CUBBY_API_TOKEN: ${CUBBY_API_TOKEN:-}
     # The slim image has no curl or wget, so node asks.
     healthcheck:
       test:

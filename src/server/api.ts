@@ -1,7 +1,5 @@
 import 'server-only';
 
-import { createHash, timingSafeEqual } from 'node:crypto';
-
 import { eq } from 'drizzle-orm';
 import { z } from 'zod';
 
@@ -11,7 +9,7 @@ import { type FullItem, isLow, piecesIn } from '@/core/types';
 import { backupBeforeApi } from './db/backup';
 import { getDb } from './db/connection';
 import * as t from './db/schema';
-import { getItems } from './queries';
+import { getItems, getSettings } from './queries';
 import {
   day,
   Details,
@@ -37,20 +35,11 @@ class ApiError extends Error {
   }
 }
 
-const hash = (s: string) => createHash('sha256').update(s).digest();
-
-/** Reading is open, like the pages. Writing needs the token. */
-function checkToken(request: Request) {
-  const token = process.env.CUBBY_API_TOKEN;
-  if (!token)
-    throw new ApiError(403, 'Writing is off. Set CUBBY_API_TOKEN to allow it.');
-  const sent = request.headers.get('authorization') ?? '';
-  if (!timingSafeEqual(hash(sent), hash(`Bearer ${token}`)))
-    throw new ApiError(401, 'The token is missing or wrong.');
-}
-
+// No origin check: browsers do not let another site send a PATCH here.
 export async function respond(work: () => unknown) {
   try {
+    if (!getSettings().api)
+      throw new ApiError(403, 'The API is off. Turn it on in Settings.');
     return Response.json(await work(), {
       headers: { 'cache-control': 'no-store' },
     });
@@ -67,12 +56,11 @@ export async function respond(work: () => unknown) {
   }
 }
 
-/** Checks the token and the input before the database is touched. */
+/** Checks the input before the database is touched. */
 export async function readWrite<T extends z.ZodType>(
   request: Request,
   schema: T,
 ): Promise<z.output<T>> {
-  checkToken(request);
   const body: unknown = await request.json().catch(() => {
     throw new ApiError(400, 'The body is not JSON.');
   });
@@ -105,8 +93,6 @@ export const ItemPatch = z
   })
   .partial();
 type ItemPatch = z.output<typeof ItemPatch>;
-
-export const NewItem = ItemPatch.required({ name: true, category: true });
 
 export const PartPatch = z.strictObject({ quantity: QuantityChange });
 
@@ -172,21 +158,6 @@ export function patchItem(id: number, patch: ItemPatch) {
   getItem(id);
   // One transaction: a refused field leaves the item as it was.
   getDb().transaction(() => applyPatch(id, patch));
-  refresh();
-  return getItem(id);
-}
-
-export function addItem({ name, category, ...rest }: z.output<typeof NewItem>) {
-  const db = getDb();
-  const id = db.transaction(() => {
-    const created = db
-      .insert(t.item)
-      .values({ name, category })
-      .returning({ id: t.item.id })
-      .get().id;
-    applyPatch(created, rest);
-    return created;
-  });
   refresh();
   return getItem(id);
 }

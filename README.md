@@ -53,13 +53,12 @@ Everything is in the `data` folder: the SQLite database (`cubby.db`) and the pho
 
 ## API
 
-Reading is open, like the pages. Writing needs the `CUBBY_API_TOKEN` of the server (make one with `openssl rand -hex 32`), sent as `Authorization: Bearer <token>`. Without a token on the server, the API can only read.
+Off by default. Turn it on in Settings, API. It has no login, like the app itself: anyone on your network can then use it.
 
 | Request | What it does |
 | --- | --- |
 | `GET /api/items?q=4k7&category=resistor` | Finds items and kit values; both filters are optional |
 | `GET /api/items/12` | One item with values, purchases and photos |
-| `POST /api/items` | Adds an item; needs `name` and `category` |
 | `PATCH /api/items/12` | Changes only the fields you send |
 | `PATCH /api/parts/34` | Changes the count of one kit value |
 
@@ -69,7 +68,11 @@ Fields: `name`, `category`, `quantity`, `lowAt`, `notes`, `details`, `serial`, `
 - `parts` is the full list of a kit, such as `"10pF x10, 22pF x8"`. It replaces the old list and makes the item a kit. An empty text makes it a normal item again.
 - `details` also replaces the old list.
 
-Before the first change of each hour, the server copies the database to `data/backups/before-api-*.db`. The API cannot delete an item.
+```bash
+curl -X PATCH http://<server>:4600/api/items/12 -d '{"quantity": {"by": -2}}'
+```
+
+Before the first change of each hour, the server copies the database to `data/backups/before-api-*.db`. The API cannot add or delete items.
 
 ## Development
 
